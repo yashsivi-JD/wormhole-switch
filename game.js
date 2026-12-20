@@ -144,6 +144,7 @@ function completeLevel(){
   }
 }
 function restart(){
+  clearTransition();
   stopTimer();
   state.active=false;
   state.locked=true;
