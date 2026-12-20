@@ -73,7 +73,7 @@ function nextRound(){
     state.timeLeft--;
     $("timer").textContent=`${state.timeLeft}s`;
     if(state.timeLeft<=2)$("timer").classList.add("urgent");
-    if(state.timeLeft<=0){clearInterval(state.timer);loseEnergy("Time is up!");}
+    if(state.timeLeft<=0){stopTimer();loseEnergy("Time is up!");}
   },1000);
 }
 function choose(color){
