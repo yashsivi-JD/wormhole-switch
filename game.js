@@ -118,7 +118,9 @@ $("blue-portal").addEventListener("click",()=>choose("blue"));
 $("restart").addEventListener("click",restart);
 $("start-btn").addEventListener("click",()=>modalAction());
 document.addEventListener("keydown",(e)=>{
-  if(e.key==="ArrowLeft"||e.key.toLowerCase()==="a"){e.preventDefault();choose("orange");}
-  if(e.key==="ArrowRight"||e.key.toLowerCase()==="d"){e.preventDefault();choose("blue");}
+  if(!state.active||e.repeat||e.metaKey||e.ctrlKey||e.altKey||$("modal").classList.contains("show"))return;
+  const key=e.key.toLowerCase();
+  if(e.key==="ArrowLeft"||key==="a"){e.preventDefault();choose("orange");}
+  else if(e.key==="ArrowRight"||key==="d"){e.preventDefault();choose("blue");}
 });
 updateHud();
