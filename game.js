@@ -39,6 +39,7 @@ function updateHud(){
   $("energy").setAttribute("aria-label", `${state.energy} energy unit${state.energy === 1 ? "" : "s"}`);
   const completedRounds = Math.min(state.round - 1, state.totalRounds);
   $("level-progress").style.width = `${(completedRounds/state.totalRounds)*100}%`;
+  $("level-progress").parentElement.setAttribute("aria-valuemax", state.totalRounds);
   $("level-progress").parentElement.setAttribute("aria-valuenow", completedRounds);
   $("round-count").textContent = `ROUND ${Math.min(state.round,state.totalRounds)} / ${state.totalRounds}`;
 }
