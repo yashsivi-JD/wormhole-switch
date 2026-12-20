@@ -40,10 +40,10 @@
       <div class="pilot" aria-hidden="true"><div class="pilot-glow"></div><span>👾</span><i></i></div>
 
       <div class="portals">
-        <button class="portal portal-orange" id="orange-portal" aria-label="Choose orange wormhole">
+        <button class="portal portal-orange" id="orange-portal" type="button" aria-label="Choose orange wormhole">
           <span class="portal-ring"></span><span class="portal-face">🌀</span><b>ORANGE</b>
         </button>
-        <button class="portal portal-blue" id="blue-portal" aria-label="Choose blue wormhole">
+        <button class="portal portal-blue" id="blue-portal" type="button" aria-label="Choose blue wormhole">
           <span class="portal-ring"></span><span class="portal-face">🌀</span><b>BLUE</b>
         </button>
       </div>
@@ -54,11 +54,11 @@
 
     <footer class="controls">
       <div class="control-hint"><span>HOW TO PLAY</span><p>Tap a wormhole or use <kbd>←</kbd> Orange / <kbd>→</kbd> Blue</p></div>
-      <button class="secondary-btn" id="restart">↻ Restart</button>
+      <button class="secondary-btn" id="restart" type="button">↻ Restart</button>
     </footer>
   </main>
 
-  <div class="modal show" id="modal">
+  <div class="modal show" id="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" aria-describedby="modal-text">
     <div class="modal-card">
       <div class="modal-icon">🚀</div>
       <p class="eyebrow">A SPACE REACTION GAME</p>
@@ -67,7 +67,7 @@
       <div class="level-preview">
         <span><b>01</b> Training</span><span><b>02</b> Switches</span><span><b>03</b> Survival</span>
       </div>
-      <button class="primary-btn" id="start-btn">Start mission <span>→</span></button>
+      <button class="primary-btn" id="start-btn" type="button">Start mission <span>→</span></button>
       <p class="tiny-note">Works on mobile and laptop · No installation needed</p>
     </div>
   </div>
