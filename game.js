@@ -15,7 +15,7 @@ let modalAction = startGame;
 function stopTimer(){
   if(state.timer!==null){
     clearTransition();
-    clearInterval(state.timer);
+    stopTimer();
     state.timer=null;
   }
   function clearTransition(){
