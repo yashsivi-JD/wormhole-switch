@@ -6,9 +6,9 @@ const state = {
 };
 
 const levelSettings = {
-  1: {name:"TRAINING FLIGHT", seconds:8, energy:3, rule:"Choose the portal that matches the signal.", environment:false},
-  2: {name:"SWITCH ZONE", seconds:6, energy:3, rule:"CALM = match signal. FLARE = choose the opposite colour.", environment:true},
-  3: {name:"WORMHOLE SURVIVAL", seconds:4, energy:2, rule:"Follow the signal and environmental switch. Energy is limited!", environment:true}
+  1: {name:"TRAINING FLIGHT", seconds:8, rounds:8, energy:3, rule:"Choose the portal that matches the signal.", environment:false},
+  2: {name:"SWITCH ZONE", seconds:6, rounds:8, energy:3, rule:"CALM = match signal. FLARE = choose the opposite colour.", environment:true},
+  3: {name:"WORMHOLE SURVIVAL", seconds:4, rounds:8, energy:2, rule:"Follow the signal and environmental switch. Energy is limited!", environment:true}
 };
 let modalAction = startGame;
 
@@ -52,12 +52,16 @@ function showModal(title, message, buttonText="Continue mission", action=startGa
 function hideModal(){ $("modal").classList.remove("show"); }
 function startGame(){
   clearTransition();
-  state.level=1; state.score=0; state.energy=3; state.round=1; state.active=true;
+  state.level=1; state.score=0; state.round=1; state.active=true;
+  state.totalRounds=levelSettings[1].rounds;
+  state.energy=levelSettings[1].energy;
   hideModal(); updateHud(); nextRound();
 }
 function startLevel(level){
   clearTransition();
-  state.level=level; state.round=1; state.energy=level===3?2:3; state.active=true;
+  state.level=level; state.round=1; state.active=true;
+  state.totalRounds=levelSettings[level].rounds;
+  state.energy=levelSettings[level].energy;
   hideModal(); updateHud(); nextRound();
 }
 function nextRound(){
