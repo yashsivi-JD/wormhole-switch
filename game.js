@@ -98,8 +98,9 @@ function choose(color){
   $("orange-portal").disabled=true;
   $("blue-portal").disabled=true;
   if(color===state.safe){
-    state.score+=100+(state.timeLeft*10);
-    $("feedback").textContent="✓ Safe passage! + points";
+    const points=100+(state.timeLeft*10);
+    state.score+=points;
+    $("feedback").textContent=`✓ Safe passage! +${points} points`;
     $("feedback").className="feedback good";
     state.round++;
     updateHud();
