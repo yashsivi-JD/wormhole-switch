@@ -2,7 +2,7 @@ const $ = (id) => document.getElementById(id);
 const state = {
   level: 1, score: 0, energy: 3, round: 1, totalRounds: 8,
   safe: "blue", signal: "blue", environment: "CALM",
-  timeLeft: 0, timer: null, active: false, locked: false
+  timeLeft: 0, timer: null, transitionTimer: null, active: false, locked: false
 };
 
 const levelSettings = {
@@ -14,8 +14,22 @@ let modalAction = startGame;
 
 function stopTimer(){
   if(state.timer!==null){
+    clearTransition();
     clearInterval(state.timer);
     state.timer=null;
+  }
+  function clearTransition(){
+    if(state.transitionTimer!==null){
+      clearTimeout(state.transitionTimer);
+      state.transitionTimer=null;
+    }
+  }
+  function scheduleNextRound(delay){
+    clearTransition();
+    state.transitionTimer=setTimeout(()=>{
+      state.transitionTimer=null;
+      if(state.active)nextRound();
+    },delay);
   }
 }
 function updateHud(){
@@ -37,10 +51,12 @@ function showModal(title, message, buttonText="Continue mission", action=startGa
 }
 function hideModal(){ $("modal").classList.remove("show"); }
 function startGame(){
+  clearTransition();
   state.level=1; state.score=0; state.energy=3; state.round=1; state.active=true;
   hideModal(); updateHud(); nextRound();
 }
 function startLevel(level){
+  clearTransition();
   state.level=level; state.round=1; state.energy=level===3?2:3; state.active=true;
   hideModal(); updateHud(); nextRound();
 }
@@ -87,7 +103,7 @@ function choose(color){
     $("feedback").className="feedback good";
     state.round++;
     updateHud();
-    setTimeout(()=>{if(state.active)nextRound();},850);
+    scheduleNextRound(850);
   }else{
     loseEnergy("Wrong wormhole! Energy lost.");
   }
@@ -102,10 +118,13 @@ function loseEnergy(message){
   updateHud();
   if(state.energy<=0){
     state.active=false;stopTimer();
-    setTimeout(()=>showModal("Mission <em>Failed</em>",`You reached ${state.score} points. Restart and try another route.`,`Try again`),700);
+    state.transitionTimer=setTimeout(()=>{
+      state.transitionTimer=null;
+      if(!state.active)showModal("Mission <em>Failed</em>",`You reached ${state.score} points. Restart and try another route.`,`Try again`);
+    },700);
   }else{
     state.round++;
-    setTimeout(()=>{if(state.active)nextRound();},900);
+    scheduleNextRound(900);
   }
 }
 function completeLevel(){
