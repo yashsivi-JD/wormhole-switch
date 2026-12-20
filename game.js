@@ -14,23 +14,22 @@ let modalAction = startGame;
 
 function stopTimer(){
   if(state.timer!==null){
-    clearTransition();
-    stopTimer();
+    clearInterval(state.timer);
     state.timer=null;
   }
-  function clearTransition(){
-    if(state.transitionTimer!==null){
-      clearTimeout(state.transitionTimer);
-      state.transitionTimer=null;
-    }
+}
+function clearTransition(){
+  if(state.transitionTimer!==null){
+    clearTimeout(state.transitionTimer);
+    state.transitionTimer=null;
   }
-  function scheduleNextRound(delay){
-    clearTransition();
-    state.transitionTimer=setTimeout(()=>{
-      state.transitionTimer=null;
-      if(state.active)nextRound();
-    },delay);
-  }
+}
+function scheduleNextRound(delay){
+  clearTransition();
+  state.transitionTimer=setTimeout(()=>{
+    state.transitionTimer=null;
+    if(state.active)nextRound();
+  },delay);
 }
 function updateHud(){
   $("score").textContent = state.score;
