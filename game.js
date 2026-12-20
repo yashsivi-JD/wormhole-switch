@@ -1,0 +1,120 @@
+const $ = (id) => document.getElementById(id);
+const state = {
+  level: 1, score: 0, energy: 3, round: 1, totalRounds: 8,
+  safe: "blue", signal: "blue", environment: "CALM",
+  timeLeft: 0, timer: null, active: false, locked: false
+};
+
+const levelSettings = {
+  1: {name:"TRAINING FLIGHT", seconds:8, energy:3, rule:"Choose the portal that matches the signal.", environment:false},
+  2: {name:"SWITCH ZONE", seconds:6, energy:3, rule:"CALM = match signal. FLARE = choose the opposite colour.", environment:true},
+  3: {name:"WORMHOLE SURVIVAL", seconds:4, energy:2, rule:"Follow the signal and environmental switch. Energy is limited!", environment:true}
+};
+
+function updateHud(){
+  $("score").textContent = state.score;
+  $("level").textContent = `${state.level} / 3`;
+  $("energy").textContent = "♥ ".repeat(state.energy).trim() || "—";
+  $("level-progress").style.width = `${((state.round-1)/state.totalRounds)*100}%`;
+  $("round-count").textContent = `ROUND ${Math.min(state.round,state.totalRounds)} / ${state.totalRounds}`;
+}
+function showModal(title, message, buttonText="Continue mission"){
+  $("modal-title").innerHTML = title;
+  $("modal-text").textContent = message;
+  $("start-btn").innerHTML = `${buttonText} <span>→</span>`;
+  $("modal").classList.add("show");
+}
+function hideModal(){ $("modal").classList.remove("show"); }
+function startGame(){
+  state.level=1; state.score=0; state.energy=3; state.round=1; state.active=true;
+  hideModal(); updateHud(); nextRound();
+}
+function startLevel(level){
+  state.level=level; state.round=1; state.energy=level===3?2:3; state.active=true;
+  hideModal(); updateHud(); nextRound();
+}
+function nextRound(){
+  if(!state.active) return;
+  if(state.round>state.totalRounds){ completeLevel(); return; }
+  state.locked=false;
+  const settings=levelSettings[state.level];
+  state.signal=Math.random()<.5?"blue":"orange";
+  state.environment=settings.environment?(Math.random()<.5?"CALM":"FLARE"):"CALM";
+  // In level 1, and during CALM, choose the matching colour. During FLARE, reverse it.
+  state.safe=(state.environment==="FLARE"?(state.signal==="blue"?"orange":"blue"):state.signal);
+  $("mission").textContent=settings.name;
+  $("signal").textContent=`${state.signal.toUpperCase()} SIGNAL`;
+  $("signal-dot").className=`signal-dot ${state.signal}`;
+  $("rule").textContent=settings.rule;
+  $("environment").textContent=settings.environment?`ENVIRONMENT: ${state.environment}`:"ENVIRONMENT: STABLE";
+  $("environment").style.color=state.environment==="FLARE"?"#ff9b72":"#ffe18b";
+  $("feedback").textContent="Choose the safe wormhole!";
+  $("feedback").className="feedback";
+  state.timeLeft=settings.seconds;
+  $("timer").textContent=`${state.timeLeft}s`;
+  $("timer").classList.remove("urgent");
+  updateHud();
+  clearInterval(state.timer);
+  state.timer=setInterval(()=>{
+    if(!state.active||state.locked)return;
+    state.timeLeft--;
+    $("timer").textContent=`${state.timeLeft}s`;
+    if(state.timeLeft<=2)$("timer").classList.add("urgent");
+    if(state.timeLeft<=0){clearInterval(state.timer);loseEnergy("Time is up!");}
+  },1000);
+}
+function choose(color){
+  if(!state.active||state.locked)return;
+  state.locked=true;clearInterval(state.timer);
+  if(color===state.safe){
+    state.score+=100+(state.timeLeft*10);
+    $("feedback").textContent="✓ Safe passage! + points";
+    $("feedback").className="feedback good";
+    state.round++;
+    updateHud();
+    setTimeout(()=>{if(state.active)nextRound();},850);
+  }else{
+    loseEnergy("Wrong wormhole! Energy lost.");
+  }
+}
+function loseEnergy(message){
+  if(!state.active)return;
+  state.locked=true;state.energy--;
+  $("feedback").textContent=message;
+  $("feedback").className="feedback bad";
+  updateHud();
+  if(state.energy<=0){
+    state.active=false;clearInterval(state.timer);
+    setTimeout(()=>showModal("Mission <em>Failed</em>",`You reached ${state.score} points. Restart and try another route.`,`Try again`),700);
+  }else{
+    state.round++;
+    setTimeout(()=>{if(state.active)nextRound();},900);
+  }
+}
+function completeLevel(){
+  clearInterval(state.timer);
+  if(state.level<3){
+    state.active=false;
+    const next=state.level+1;
+    showModal(`Level ${state.level} <em>Complete!</em>`,`Great flying! Your score is ${state.score}. Level ${next} adds ${next===2?"environmental switches.":"faster decisions and a stricter energy limit."}`,`Start level ${next}`);
+    $("start-btn").onclick=()=>startLevel(next);
+  }else{
+    state.active=false;
+    showModal("Mission <em>Complete!</em>",`You cleared all 3 levels with ${state.score} points. The galaxy is safe!`,`Play again`);
+    $("start-btn").onclick=()=>startGame();
+  }
+}
+function restart(){
+  clearInterval(state.timer);
+  $("start-btn").onclick=()=>startGame();
+  showModal("Wormhole <em>Switch</em>","Ready for another mission? Read the scanner and choose carefully.","Start mission");
+}
+$("orange-portal").addEventListener("click",()=>choose("orange"));
+$("blue-portal").addEventListener("click",()=>choose("blue"));
+$("restart").addEventListener("click",restart);
+$("start-btn").addEventListener("click",startGame);
+document.addEventListener("keydown",(e)=>{
+  if(e.key==="ArrowLeft"||e.key.toLowerCase()==="a"){e.preventDefault();choose("orange");}
+  if(e.key==="ArrowRight"||e.key.toLowerCase()==="d"){e.preventDefault();choose("blue");}
+});
+updateHud();

@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#070b18">
+  <title>Wormhole Switch</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="game-shell">
+    <header class="hud">
+      <div class="player-card">
+        <div class="avatar">👨‍🚀</div>
+        <div class="player-info"><span class="small-label">SPACE PILOT</span><strong id="score">0</strong><span class="small-label">SCORE</span></div>
+      </div>
+      <div class="status-card">
+        <span class="small-label">LEVEL</span><strong id="level">1 / 3</strong>
+        <div class="progress-track"><div id="level-progress"></div></div>
+      </div>
+      <div class="resource-card">
+        <span class="small-label">ENERGY</span><strong id="energy">♥ ♥ ♥</strong>
+      </div>
+    </header>
+
+    <section class="arena" aria-label="Wormhole Switch game area">
+      <div class="stars" aria-hidden="true"></div>
+      <div class="top-line">
+        <div class="mission-chip"><span class="pulse"></span><span id="mission">TRAINING FLIGHT</span></div>
+        <div class="timer-wrap"><span class="small-label">TIME</span><strong id="timer">--</strong></div>
+      </div>
+
+      <div class="signal-panel">
+        <span class="small-label">WORMHOLE SCANNER</span>
+        <div class="signal-row"><span id="signal-dot" class="signal-dot blue"></span><strong id="signal">BLUE SIGNAL</strong></div>
+        <p id="rule">Choose the portal that matches the signal.</p>
+        <div class="environment" id="environment">ENVIRONMENT: CALM</div>
+      </div>
+
+      <div class="pilot" aria-hidden="true"><div class="pilot-glow"></div><span>👾</span><i></i></div>
+
+      <div class="portals">
+        <button class="portal portal-orange" id="orange-portal" aria-label="Choose orange wormhole">
+          <span class="portal-ring"></span><span class="portal-face">🌀</span><b>ORANGE</b>
+        </button>
+        <button class="portal portal-blue" id="blue-portal" aria-label="Choose blue wormhole">
+          <span class="portal-ring"></span><span class="portal-face">🌀</span><b>BLUE</b>
+        </button>
+      </div>
+
+      <div class="feedback" id="feedback" aria-live="polite">Choose the safe wormhole!</div>
+      <div class="round-count" id="round-count">ROUND 1 / 8</div>
+    </section>
+
+    <footer class="controls">
+      <div class="control-hint"><span>HOW TO PLAY</span><p>Tap a wormhole or use <kbd>←</kbd> Orange / <kbd>→</kbd> Blue</p></div>
+      <button class="secondary-btn" id="restart">↻ Restart</button>
+    </footer>
+  </main>
+
+  <div class="modal show" id="modal">
+    <div class="modal-card">
+      <div class="modal-icon">🚀</div>
+      <p class="eyebrow">A SPACE REACTION GAME</p>
+      <h1 id="modal-title">Wormhole <em>Switch</em></h1>
+      <p id="modal-text">Read the scanner. Find the safe wormhole. Make your choice before time runs out!</p>
+      <div class="level-preview">
+        <span><b>01</b> Training</span><span><b>02</b> Switches</span><span><b>03</b> Survival</span>
+      </div>
+      <button class="primary-btn" id="start-btn">Start mission <span>→</span></button>
+      <p class="tiny-note">Works on mobile and laptop · No installation needed</p>
+    </div>
+  </div>
+  <script src="game.js"></script>
+</body>
+</html>
