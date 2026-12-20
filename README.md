@@ -29,8 +29,8 @@ The game challenges players to test their reflexes, observation skills, and deci
 
 | Action | Control |
 |---|---|
-| Select Orange Portal | Left Arrow / Click / Tap |
-| Select Blue Portal | Right Arrow / Click / Tap |
+| Select Orange Portal | Left Arrow / A / Click / Tap |
+| Select Blue Portal | Right Arrow / D / Click / Tap |
 
 ## 🛠️ Technologies Used
 
@@ -43,20 +43,29 @@ The game challenges players to test their reflexes, observation skills, and deci
 1. Open the game in your browser.
 2. Start the Training Mission.
 3. Observe the wormhole scanner signal.
-4. Select the matching portal.
-5. Watch out for FLARE rounds that reverse the selection rule.
+4. In Training, select the portal matching the signal.
+5. In Switch and Survival, choose the opposite colour when the environment is FLARE; CALM rounds match the signal.
 6. Avoid incorrect choices and timeouts to preserve energy.
-7. Complete missions, earn points, and challenge your reflexes!
+7. Earn 100 points for a safe passage plus 10 points for each second left on the timer.
+8. Complete all eight rounds in each mission to progress.
 
 ## 🚀 Getting Started
 
 1. Clone this repository:
    ```bash
-   git clone YOUR_REPOSITORY_URL
+   git clone https://github.com/yashsivi-JD/wormhole-switch.git
    ```
 2. Open the project folder.
 3. Launch `index.html` in your browser.
 4. Start playing!
+
+## 🧪 Run the Tests
+
+The game logic regression tests use Node.js built-in test runner and need no dependencies:
+
+```bash
+node --test game.test.js
+```
 
 ## 🎯 Objective
 
