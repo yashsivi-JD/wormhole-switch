@@ -12,6 +12,12 @@ const levelSettings = {
 };
 let modalAction = startGame;
 
+function stopTimer(){
+  if(state.timer!==null){
+    clearInterval(state.timer);
+    state.timer=null;
+  }
+}
 function updateHud(){
   $("score").textContent = state.score;
   $("level").textContent = `${state.level} / 3`;
@@ -61,7 +67,7 @@ function nextRound(){
   $("timer").textContent=`${state.timeLeft}s`;
   $("timer").classList.remove("urgent");
   updateHud();
-  clearInterval(state.timer);
+  stopTimer();
   state.timer=setInterval(()=>{
     if(!state.active||state.locked)return;
     state.timeLeft--;
@@ -72,7 +78,7 @@ function nextRound(){
 }
 function choose(color){
   if(!state.active||state.locked)return;
-  state.locked=true;clearInterval(state.timer);
+  state.locked=true;stopTimer();
   $("orange-portal").disabled=true;
   $("blue-portal").disabled=true;
   if(color===state.safe){
@@ -95,7 +101,7 @@ function loseEnergy(message){
   $("feedback").className="feedback bad";
   updateHud();
   if(state.energy<=0){
-    state.active=false;clearInterval(state.timer);
+    state.active=false;stopTimer();
     setTimeout(()=>showModal("Mission <em>Failed</em>",`You reached ${state.score} points. Restart and try another route.`,`Try again`),700);
   }else{
     state.round++;
@@ -103,7 +109,7 @@ function loseEnergy(message){
   }
 }
 function completeLevel(){
-  clearInterval(state.timer);
+  stopTimer();
   if(state.level<3){
     state.active=false;
     const next=state.level+1;
@@ -114,7 +120,7 @@ function completeLevel(){
   }
 }
 function restart(){
-  clearInterval(state.timer);
+  stopTimer();
   state.active=false;
   state.locked=true;
   showModal("Wormhole <em>Switch</em>","Ready for another mission? Read the scanner and choose carefully.","Start mission");
