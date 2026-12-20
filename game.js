@@ -42,6 +42,8 @@ function nextRound(){
   if(!state.active) return;
   if(state.round>state.totalRounds){ completeLevel(); return; }
   state.locked=false;
+  $("orange-portal").disabled=false;
+  $("blue-portal").disabled=false;
   const settings=levelSettings[state.level];
   state.signal=Math.random()<.5?"blue":"orange";
   state.environment=settings.environment?(Math.random()<.5?"CALM":"FLARE"):"CALM";
@@ -71,6 +73,8 @@ function nextRound(){
 function choose(color){
   if(!state.active||state.locked)return;
   state.locked=true;clearInterval(state.timer);
+  $("orange-portal").disabled=true;
+  $("blue-portal").disabled=true;
   if(color===state.safe){
     state.score+=100+(state.timeLeft*10);
     $("feedback").textContent="✓ Safe passage! + points";
@@ -85,6 +89,8 @@ function choose(color){
 function loseEnergy(message){
   if(!state.active)return;
   state.locked=true;state.energy--;
+  $("orange-portal").disabled=true;
+  $("blue-portal").disabled=true;
   $("feedback").textContent=message;
   $("feedback").className="feedback bad";
   updateHud();
