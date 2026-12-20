@@ -109,6 +109,8 @@ function completeLevel(){
 }
 function restart(){
   clearInterval(state.timer);
+  state.active=false;
+  state.locked=true;
   $("start-btn").onclick=()=>startGame();
   showModal("Wormhole <em>Switch</em>","Ready for another mission? Read the scanner and choose carefully.","Start mission");
 }
