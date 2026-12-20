@@ -12,14 +12,14 @@
     <header class="hud">
       <div class="player-card">
         <div class="avatar">👨‍🚀</div>
-        <div class="player-info"><span class="small-label">SPACE PILOT</span><strong id="score">0</strong><span class="small-label">SCORE</span></div>
+        <div class="player-info"><span class="small-label">SPACE PILOT</span><strong id="score" aria-live="polite" aria-atomic="true">0</strong><span class="small-label">SCORE</span></div>
       </div>
       <div class="status-card">
         <span class="small-label">LEVEL</span><strong id="level">1 / 3</strong>
-        <div class="progress-track"><div id="level-progress"></div></div>
+        <div class="progress-track" role="progressbar" aria-label="Level progress" aria-valuemin="0" aria-valuemax="8" aria-valuenow="0"><div id="level-progress"></div></div>
       </div>
       <div class="resource-card">
-        <span class="small-label">ENERGY</span><strong id="energy">♥ ♥ ♥</strong>
+        <span class="small-label">ENERGY</span><strong id="energy" aria-label="3 energy units">♥ ♥ ♥</strong>
       </div>
     </header>
 

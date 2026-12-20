@@ -15,7 +15,10 @@ function updateHud(){
   $("score").textContent = state.score;
   $("level").textContent = `${state.level} / 3`;
   $("energy").textContent = "♥ ".repeat(state.energy).trim() || "—";
-  $("level-progress").style.width = `${((state.round-1)/state.totalRounds)*100}%`;
+  $("energy").setAttribute("aria-label", `${state.energy} energy unit${state.energy === 1 ? "" : "s"}`);
+  const completedRounds = Math.min(state.round - 1, state.totalRounds);
+  $("level-progress").style.width = `${(completedRounds/state.totalRounds)*100}%`;
+  $("level-progress").parentElement.setAttribute("aria-valuenow", completedRounds);
   $("round-count").textContent = `ROUND ${Math.min(state.round,state.totalRounds)} / ${state.totalRounds}`;
 }
 function showModal(title, message, buttonText="Continue mission"){
