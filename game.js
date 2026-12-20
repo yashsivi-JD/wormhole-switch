@@ -10,6 +10,7 @@ const levelSettings = {
   2: {name:"SWITCH ZONE", seconds:6, energy:3, rule:"CALM = match signal. FLARE = choose the opposite colour.", environment:true},
   3: {name:"WORMHOLE SURVIVAL", seconds:4, energy:2, rule:"Follow the signal and environmental switch. Energy is limited!", environment:true}
 };
+let modalAction = startGame;
 
 function updateHud(){
   $("score").textContent = state.score;
@@ -21,10 +22,11 @@ function updateHud(){
   $("level-progress").parentElement.setAttribute("aria-valuenow", completedRounds);
   $("round-count").textContent = `ROUND ${Math.min(state.round,state.totalRounds)} / ${state.totalRounds}`;
 }
-function showModal(title, message, buttonText="Continue mission"){
+function showModal(title, message, buttonText="Continue mission", action=startGame){
   $("modal-title").innerHTML = title;
   $("modal-text").textContent = message;
   $("start-btn").innerHTML = `${buttonText} <span>→</span>`;
+  modalAction=action;
   $("modal").classList.add("show");
 }
 function hideModal(){ $("modal").classList.remove("show"); }
@@ -99,25 +101,22 @@ function completeLevel(){
   if(state.level<3){
     state.active=false;
     const next=state.level+1;
-    showModal(`Level ${state.level} <em>Complete!</em>`,`Great flying! Your score is ${state.score}. Level ${next} adds ${next===2?"environmental switches.":"faster decisions and a stricter energy limit."}`,`Start level ${next}`);
-    $("start-btn").onclick=()=>startLevel(next);
+    showModal(`Level ${state.level} <em>Complete!</em>`,`Great flying! Your score is ${state.score}. Level ${next} adds ${next===2?"environmental switches.":"faster decisions and a stricter energy limit."}`,`Start level ${next}`,()=>startLevel(next));
   }else{
     state.active=false;
-    showModal("Mission <em>Complete!</em>",`You cleared all 3 levels with ${state.score} points. The galaxy is safe!`,`Play again`);
-    $("start-btn").onclick=()=>startGame();
+    showModal("Mission <em>Complete!</em>",`You cleared all 3 levels with ${state.score} points. The galaxy is safe!`,`Play again`,startGame);
   }
 }
 function restart(){
   clearInterval(state.timer);
   state.active=false;
   state.locked=true;
-  $("start-btn").onclick=()=>startGame();
   showModal("Wormhole <em>Switch</em>","Ready for another mission? Read the scanner and choose carefully.","Start mission");
 }
 $("orange-portal").addEventListener("click",()=>choose("orange"));
 $("blue-portal").addEventListener("click",()=>choose("blue"));
 $("restart").addEventListener("click",restart);
-$("start-btn").addEventListener("click",startGame);
+$("start-btn").addEventListener("click",()=>modalAction());
 document.addEventListener("keydown",(e)=>{
   if(e.key==="ArrowLeft"||e.key.toLowerCase()==="a"){e.preventDefault();choose("orange");}
   if(e.key==="ArrowRight"||e.key.toLowerCase()==="d"){e.preventDefault();choose("blue");}
